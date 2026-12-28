@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window){document.documentElement.classList.add("fx");try{if(!sessionStorage.t40logo){sessionStorage.t40logo=1;document.documentElement.classList.add("logo-intro")}}catch(e){}}</script>
-  <link rel="stylesheet" href="css/styles.css?v=20261219b">
+  <link rel="stylesheet" href="css/styles.css?v=20261228d">
 </head>
 <body class="inner">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -25,6 +25,7 @@
         <li><a href="events.html">Calendar</a></li>
         <li><a href="past-events.html">Past Events</a></li>
         <li><a href="join.html" aria-current="page">Join Us</a></li>
+        <li><a href="contact-us.html">Contact Us</a></li>
       </ul>
       <a href="index.html" class="logo"><img src="images/logo.png" alt="Troop 40 home" width="231" height="286"></a>
     </nav>
@@ -50,64 +51,26 @@
         <div class="grid">
           <div class="card still">
             <span class="step-num">1</span>
-            <h3>Sign Up Online</h3>
-            <p>Fill out the <a href="#sign-up">sign-up form below</a> and a troop leader will reach out with next steps.</p>
+            <h3>Email the Troop</h3>
+            <p><a href="#contact">Email us</a> to let us know you&rsquo;re interested, or with any questions about costs, gear, schedules or anything else. A troop leader will reach out with next steps.</p>
           </div>
           <div class="card still">
             <span class="step-num">2</span>
-            <h3>Contact the Troop</h3>
-            <p>Have questions first? <a href="#contact">Email us</a> about costs, gear, schedules or anything else.</p>
-          </div>
-          <div class="card still">
-            <span class="step-num">3</span>
             <h3>Come to a Meeting</h3>
-            <p>Stop by any Tuesday at 7:00 PM at United Church of Rockville Centre, 430 Morris Avenue. No commitment needed.</p>
+            <p>Stop by any Tuesday at 7:00 PM at United Church of Rockville Centre, 430 Morris Avenue. No commitment needed. <a href="#meetings">Meeting details</a></p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="alt" id="sign-up">
+    <section class="alt" id="meetings">
       <div class="container">
-        <h2>Sign Up</h2>
-        <!-- Sign-up form: submissions go to Formspree (form mpprjdlo), which emails them to the troop.
-             See README, "Sign-up form". -->
-        <form class="signup" action="https://formspree.io/f/mpprjdlo" method="POST">
-          <fieldset>
-            <legend>Scout</legend>
-            <div class="field-row">
-              <label>First name<input name="Scout first name" autocomplete="off" required></label>
-              <label>Last name<input name="Scout last name" autocomplete="off" required></label>
-            </div>
-            <div class="field-row">
-              <label>Age<input name="Scout age" type="number" min="10" max="17" inputmode="numeric" required></label>
-              <label>Grade<input name="Scout grade" placeholder="e.g. 6th"></label>
-              <label>School<input name="School"></label>
-            </div>
-            <label>Previous Scouting experience <span class="optional">(optional)</span>
-              <input name="Scouting experience" placeholder="e.g. Cub Scout Pack 123, earned Arrow of Light"></label>
-          </fieldset>
-          <fieldset>
-            <legend>Parent or guardian</legend>
-            <div class="field-row">
-              <label>Full name<input name="Parent name" autocomplete="name" required></label>
-              <label>Phone number<input name="Phone" type="tel" autocomplete="tel" required></label>
-            </div>
-            <label>Email<input name="email" type="email" autocomplete="email" required></label>
-            <label>Street address<input name="Street address" autocomplete="street-address" required></label>
-            <div class="field-row">
-              <label>Town<input name="Town" autocomplete="address-level2" value="Rockville Centre" required></label>
-              <label>State<input name="State" autocomplete="address-level1" value="NY" required></label>
-              <label>ZIP code<input name="ZIP" autocomplete="postal-code" inputmode="numeric" required></label>
-            </div>
-          </fieldset>
-          <label>Anything else we should know? <span class="optional">(optional)</span>
-            <textarea name="Notes" rows="4" placeholder="Questions, how you heard about us, allergies or needs to plan around"></textarea></label>
-          <input type="hidden" name="_subject" value="New Troop 40 sign-up">
-          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn" type="submit">Send Sign-Up</button>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
+        <h2>Troop Meetings</h2>
+        <div class="info-grid">
+          <div class="info"><strong>When</strong>Every Tuesday, 7:00&ndash;8:30 PM<br>(during the school year)</div>
+          <div class="info"><strong>Where</strong>United Church of Rockville Centre<br>430 Morris Avenue, Rockville Centre, NY<br><a href="https://www.google.com/maps/search/?api=1&amp;query=United+Church+of+Rockville+Centre%2C+430+Morris+Avenue%2C+Rockville+Centre%2C+NY" target="_blank" rel="noopener">Get directions</a></div>
+          <div class="info"><strong>Visitors</strong>Always welcome. Stop by a meeting or <a href="contact-us.html">contact us</a> first.</div>
+        </div>
       </div>
     </section>
 
@@ -133,13 +96,14 @@
       <div>
         <h4>Links</h4>
         <p><a href="https://www.scouting.org" target="_blank" rel="noopener">Scouting America</a><br>
-           <a href="join.html">Join Us</a></p>
+           <a href="join.html">Join Us</a><br>
+           <a href="contact-us.html">Contact Us</a></p>
       </div>
     </div>
     <div class="container footer-bottom">&copy; <span id="year"></span> Troop 40. All rights reserved.</div>
   </footer>
 
-  <script src="js/main.js?v=20261219b"></script>
-  <script src="js/fx.js?v=20261219b"></script>
+  <script src="js/main.js?v=20261228d"></script>
+  <script src="js/fx.js?v=20261228d"></script>
 </body>
 </html>
