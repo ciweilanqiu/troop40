@@ -1,10 +1,16 @@
 # Troop 40 Website
 
-The website for Troop 40, Rockville Centre, NY. It's plain HTML, CSS and JavaScript, hosted free on GitHub Pages.
+The website for Troop 40, Rockville Centre, NY. It's plain HTML, CSS and JavaScript, hosted free on GitHub Pages.  This site can be accessed at: [https://www.rvc-troop40.com](https://www.rvc-troop40.com).
+
+Only members of the Troop 40 RVC organization can make changes to this repo and website.
+
+## Adding events and photos
 
 Events, photos and the home page slideshow are managed with **[Pages CMS](https://app.pagescms.org)**, a free website that gives you simple forms instead of code. Every save updates the live site about a minute later.
 
-## Adding events and photos
+To contribute, you will need a free GitHub account.  The admin will need to add your name to the GitHub organization.
+
+Once you have been added, to create an event:
 
 1. Go to **https://app.pagescms.org** and sign in with GitHub.
 2. Open the **troop40** repo.
@@ -22,41 +28,48 @@ Photos can come straight from a phone. On each save, the site automatically shri
 
 **Youth Protection:** use first names only, and post photos only of scouts whose parents have given permission.
 
-To let other leaders help, add them on GitHub (repo **Settings > Collaborators**). They'll need a free GitHub account.
+## Developers
 
-## One-time setup
+This section is for changing the site itself: its pages, layout, styling or code. You don't need any of it to add events and photos.
 
-1. GitHub: repo **Settings > Pages > Build and deployment > Source: GitHub Actions**.
-2. **Actions** tab > **Build and deploy site** > **Run workflow** (only needed the first time).
-3. The site is live at `https://rvc-troop40.github.io/troop40/`.
+### How it works
 
-## How it works
+The core website uses html, css, and javascript to render the site.  A python script, build.py, turns the various files into a readable website.
+
+**Edited by developers:**
+
+These files are managed and edited by developers
 
 ```
-content/events/*.json     One file per event (written by Pages CMS)
-content/slideshow.json    Home page slideshow photos (written by Pages CMS)
-images/uploads/           Uploaded photos
-.pages.yml                The Pages CMS forms (fields, labels, photo folder)
+index.html, events.html, past-events.html, about.html, join.html, contact-us.html
+                          The pages. The header and footer are copied in each one, so change them all.
+css/styles.css            All styling (colors are at the top)
+js/main.js                Calendar, event cards, galleries, slideshow, mobile menu
+js/fx.js                  Visual effects (scroll fades, sparks, Scout Law popups)
+.pages.yml                The Pages CMS forms. Field names must match build.py and main.js.
 scripts/build.py          Turns content/ into the files the site reads
-requirements.txt          Python packages the build uses (Pillow)
-.python-version           Python version for local builds (3.12)
-.github/workflows/deploy.yml  Runs the build and publishes the site on every save
-
-index.html        Home page (slideshow + next 3 events)
-events.html       Calendar: month view, upcoming events, subscribe links
-past-events.html  Past events with photo slideshows
-about.html        Troop history, Scout Oath and Law, Troop 40 in the News
-join.html         Who can join, how to join, troop meetings
-contact-us.html   Email the troop, Facebook group
-css/styles.css    All styling (colors are at the top)
-js/main.js        Calendar, galleries, slideshow, mobile menu
+.github/workflows/deploy.yml   Runs the build and publishes on every push to main
 ```
 
-The build creates these (they aren't saved in the repo): `data/events.json`, `data/slideshow.json`, `calendar.ics` (the subscribable calendar feed), `data/ics/` (one "add to calendar" file per event) and `images/thumbs/` (small gallery copies of photos).
+**Edited by content creators**
 
-## Preview on your computer
+We are using Pages CMS for semi-technical users to create events on the site.
 
-You only need this to see changes before they go live. Pages CMS users can skip it.
+Pages CMS and the site's code never touch the same files. When someone saves in Pages CMS, it writes a small data file to `content/` (and photos to `images/uploads/`) and commits it to GitHub. That commit starts a GitHub workflow that runs `scripts/build.py`. The script turns the content files into the data the pages read, shrinks photos, builds the calendar feed, and publishes the site. The HTML pages have no events written into them; JavaScript loads them from those data files when the page opens.
+
+**Written by Pages CMS** (edit through the CMS, not by hand):
+
+```
+content/events/*.json     One file per event
+content/slideshow.json    Home page slideshow photos
+images/uploads/           Uploaded photos
+```
+
+**Created by the build** (not saved in the repo): `data/events.json`, `data/slideshow.json`, `calendar.ics` (the calendar families subscribe to), `data/ics/` (one "add to calendar" file per event) and `images/thumbs/` (small gallery copies of photos). You need to run the build before previewing, or the home page and Past Events will be empty.
+
+### Preview on your computer
+
+Use this to see your changes before they go live.
 
 **One-time setup.** The build needs Python 3.10 or newer; this project uses 3.12, the same as the GitHub workflow. [uv](https://docs.astral.sh/uv/) installs it for this project only, without touching the Python that comes with your computer.
 
@@ -80,28 +93,3 @@ Instead of steps 2 and 3 you can install the **Live Server** extension in VS Cod
 **Don't open `index.html` straight from disk** (double-clicking it, or "Open in Integrated Browser"). Browsers block the page from loading its data files that way, so the home page shows a plain green banner and placeholder cards instead of photos and events. The address must start with `http://`, not `file://`.
 
 **Pull before you edit locally.** Pages CMS saves straight to GitHub, so in VS Code click **Sync Changes** before making your own edits.
-
-## Still to fill in
-
-**Eagle Scout count.** Fill in the number (`XX`) on the About page.
-
-**Scout Law descriptions.** Each trait on the About page shows a short description when clicked. In `about.html`, search for `PLACEHOLDER` and replace each of the 12 lines with your own words. Keep the text inside its `<p class="trait-desc" hidden>` tag.
-
-## Custom domain (later)
-
-1. Buy the domain from any registrar.
-2. GitHub: **Settings > Pages > Custom domain**, enter `www.yourtroop.org`, Save.
-3. At your registrar's DNS settings add:
-   - `CNAME` record: `www` → `rvc-troop40.github.io`
-   - Four `A` records for `@` (the bare domain):
-     `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-4. Wait for DNS (minutes to a few hours), then tick **Enforce HTTPS** on the Pages settings page.
-
-Recommended: verify the domain under your GitHub account settings (Pages > Add a verified domain) to prevent domain takeover.
-
-## Scout-safety and branding notes
-
-- Follow Youth Protection guidelines: don't post scouts' full names, home addresses or schools; use first names only and get parent permission for photos.
-- The official Scouting America logos and fleur-de-lis are trademarks. Check your council's brand guidelines before adding them.
-- Use a shared troop email rather than a leader's personal one.
-- Consider a GitHub organization for the troop (e.g. `troop40-scouts`) so the site survives leader turnover.
