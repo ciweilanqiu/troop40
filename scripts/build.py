@@ -277,8 +277,14 @@ def calendar(events, stamp, feed=True):
 # ---------- photos ----------
 
 def open_photo(path):
+    """Open a photo, or return None for an animation (left exactly as uploaded).
+
+    Recent iPhones save JPEGs with extra hidden images inside (depth or HDR
+    data). Pillow opens those as "MPO" and reports several frames, but they are
+    ordinary photos: use the main image and save it as a plain JPEG.
+    """
     im = Image.open(path)
-    if getattr(im, "is_animated", False):
+    if getattr(im, "is_animated", False) and im.format != "MPO":
         im.close()
         return None
     return im
@@ -286,7 +292,7 @@ def open_photo(path):
 
 def save_photo(im, path, fmt, icc):
     extra = {"icc_profile": icc} if icc else {}
-    if fmt == "JPEG":
+    if fmt in ("JPEG", "MPO"):  # MPO: iPhone JPEG; saving as JPEG keeps only the main image
         if im.mode not in ("RGB", "L"):
             im = im.convert("RGB")
         im.save(path, "JPEG", quality=82, optimize=True, progressive=True, **extra)

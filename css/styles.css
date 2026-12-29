@@ -255,6 +255,8 @@ h1, h2, h3 { font-family: "Rockwell", "Roboto Slab", "Georgia", serif; }
 h2 { position: relative; padding-bottom: 0.4rem; }
 h2::after { content: ""; display: block; width: 56px; height: 4px; background: var(--red); border-radius: 2px; margin-top: 0.4rem; }
 .section-intro { color: var(--muted); max-width: 640px; margin-top: -0.5rem; margin-bottom: 2rem; }
+#what-we-do .section-intro { max-width: none; } /* full width on the home page */
+#what-we-do .section-intro + .section-intro { margin-top: -1rem; } /* keep the two intro paragraphs together */
 
 /* ----- Accessibility ----- */
 .skip-link { position: absolute; left: -999px; top: 0; background: var(--white); color: var(--green-dark); padding: 0.6rem 1rem; z-index: 100; }
@@ -369,6 +371,30 @@ details p { margin: 0; padding: 0 1.3rem 1.2rem; color: var(--muted); }
   color: var(--green-dark) !important;
 }
 .event-actions a:hover { color: var(--white) !important; }
+
+/* ----- About page: Troop 40 in the News (same cards as events; date box shows month + year) ----- */
+#in-the-news { padding-top: 0; } /* follows the history section, which has the same background */
+.news-item .event-date { align-self: flex-start; } /* box fits the month + year, not the whole card */
+.news-item .event-date .day { font-size: 1.3rem; padding-top: 0.15rem; }
+.news-item .event-body p + p { margin-top: 0.5rem; }
+.eagle-projects { margin: 0.2rem 0 0; padding-left: 1.2rem; color: var(--muted); }
+.eagle-projects li { margin: 0.25rem 0; }
+.eagle-projects strong { color: var(--text); }
+
+/* ----- Contact Us page ----- */
+.contact-card {
+  max-width: 640px; margin: 0 auto; text-align: center;
+  background: var(--white); border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .07); border-top: 5px solid var(--green);
+  padding: 2.2rem 2rem 2.4rem;
+}
+.contact-card img { width: auto; height: 120px; margin: 0 auto 1rem; }
+.contact-card h2::after { margin-left: auto; margin-right: auto; } /* center the red underline */
+.contact-card > p { color: var(--muted); margin: 0 auto 1.4rem; max-width: 480px; }
+.contact-card .contact-email { margin: 0.7rem auto 0; font-weight: 600; color: var(--green-dark); }
+.contact-social { margin-top: 2rem; padding-top: 1.8rem; border-top: 1px solid #e4e4e0; }
+.contact-social h3 { margin: 0 0 0.4rem; color: var(--navy); }
+.contact-social p { color: var(--muted); margin: 0 0 1.1rem; }
 
 /* ----- Calendar subscribe box ----- */
 .subscribe {
@@ -915,34 +941,6 @@ details[open] summary::after { content: "+"; transform: rotate(135deg); }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
   .sparks, .scroll-cue { display: none; }
 }
-
-/* ----- Join page sign-up form ----- */
-.signup {
-  display: grid; gap: 1.2rem; max-width: 780px;
-  background: var(--white); border-radius: var(--radius);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
-  padding: 1.6rem 1.7rem 1.8rem;
-}
-.signup fieldset { display: grid; gap: .9rem; margin: 0; padding: 0; border: 0; min-width: 0; }
-.signup legend { margin-bottom: .7rem; padding: 0; font-family: "Rockwell", "Roboto Slab", "Georgia", serif; font-size: 1.2rem; font-weight: 700; color: var(--green-dark); }
-.signup label { display: grid; gap: .3rem; font-size: .92rem; font-weight: 600; }
-.signup .optional { font-weight: 400; color: var(--muted); }
-.field-row { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
-.signup input, .signup textarea {
-  width: 100%; padding: .65rem .8rem;
-  font: inherit; font-weight: 400; color: var(--text);
-  background: #fdfcf8; border: 1.5px solid #cfc7b0; border-radius: 8px;
-  transition: border-color .2s, box-shadow .2s, background-color .2s;
-}
-.signup textarea { resize: vertical; }
-.signup input:focus, .signup textarea:focus { outline: none; background: var(--white); border-color: var(--green); box-shadow: 0 0 0 3px rgba(47, 79, 58, .18); }
-.signup .btn { justify-self: start; margin: .2rem 0 0; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
-.signup .btn:disabled { opacity: .6; cursor: wait; }
-.signup .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
-.form-status { margin: 0; font-weight: 600; }
-.form-status:empty { display: none; }
-.form-status.ok { color: var(--green); }
-.form-status.error { color: var(--red); }
 
 /* ---------- Home page: rolling strip of past events ---------- */
 .roll {

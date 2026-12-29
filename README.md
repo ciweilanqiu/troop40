@@ -45,8 +45,9 @@ requirements.txt          Python packages the build uses (Pillow)
 index.html        Home page (slideshow + next 3 events)
 events.html       Calendar: month view, upcoming events, subscribe links
 past-events.html  Past events with photo slideshows
-about.html        Troop history + adult leaders
-join.html         How to join, parent FAQ, contact
+about.html        Troop history, Scout Oath and Law, Troop 40 in the News
+join.html         Who can join, how to join, troop meetings
+contact-us.html   Email the troop, Facebook group
 css/styles.css    All styling (colors are at the top)
 js/main.js        Calendar, galleries, slideshow, mobile menu
 ```
@@ -85,17 +86,6 @@ Instead of steps 2 and 3 you can install the **Live Server** extension in VS Cod
 **Eagle Scout count.** Fill in the number (`XX`) on the About page.
 
 **Scout Law descriptions.** Each trait on the About page shows a short description when clicked. In `about.html`, search for `PLACEHOLDER` and replace each of the 12 lines with your own words. Keep the text inside its `<p class="trait-desc" hidden>` tag.
-
-## Sign-up form (Join page)
-
-The sign-up form on the Join page emails each sign-up to the troop through [Formspree](https://formspree.io) (free for 50 sign-ups a month). One-time setup:
-
-1. Go to formspree.io and create a free account with the troop email address, then confirm the email.
-2. Click **New Form**, name it "Troop 40 sign-ups" and send submissions to the troop email.
-3. Copy the form's endpoint: it looks like `https://formspree.io/f/abcdwxyz`.
-4. In `join.html`, search for `YOUR_FORM_ID` and replace it with the ID part (`abcdwxyz`). Commit and push.
-
-Until this is done, the form shows a message asking people to email the troop instead. Sign-ups include youth names, phone numbers and addresses, so send them only to a troop leader's email and don't forward them around.
 
 ## Custom domain (later)
 
