@@ -28,7 +28,7 @@ To let other leaders help, add them on GitHub (repo **Settings > Collaborators**
 
 1. GitHub: repo **Settings > Pages > Build and deployment > Source: GitHub Actions**.
 2. **Actions** tab > **Build and deploy site** > **Run workflow** (only needed the first time).
-3. The site is live at `https://dillpatrick1209.github.io/troop40/`.
+3. The site is live at `https://rvc-troop40.github.io/troop40/`.
 
 ## How it works
 
@@ -92,7 +92,7 @@ Instead of steps 2 and 3 you can install the **Live Server** extension in VS Cod
 1. Buy the domain from any registrar.
 2. GitHub: **Settings > Pages > Custom domain**, enter `www.yourtroop.org`, Save.
 3. At your registrar's DNS settings add:
-   - `CNAME` record: `www` → `dillpatrick1209.github.io`
+   - `CNAME` record: `www` → `rvc-troop40.github.io`
    - Four `A` records for `@` (the bare domain):
      `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
 4. Wait for DNS (minutes to a few hours), then tick **Enforce HTTPS** on the Pages settings page.
